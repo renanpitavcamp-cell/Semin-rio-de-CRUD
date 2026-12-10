@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Departamento de Reclamações Inúteis</title>
+<!-- Fontes do Google: sem internet, o navegador usa as do sistema. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=VT323&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+:root{--bg:#101a70;--jan:#0b1560;--azul:#4a9ad8;--azul2:#8fd0f0;--ciano:#7fe0e0;--creme:#f4ecc8;--amar:#f0d040;--verm:#e04040;--mag:#c040a0;--verde:#40d060;--mudo:#a8c0f0;
+--ui:"VT323","Courier New",monospace;--pixel:"Silkscreen","Courier New",monospace}
+body{margin:0;padding:24px 12px;color:var(--creme);color-scheme:dark;font:20px/1.15 var(--ui);background:var(--bg) conic-gradient(#1a26a0 25%,var(--bg) 0 50%,#1a26a0 0 75%,var(--bg) 0) 0 0/4px 4px}
+.janela{width:min(100%,960px);margin:0 auto;background:var(--jan);border:3px solid #000;box-shadow:0 0 0 2px #fff,7px 7px 0 2px #000}
+.barra{padding:2px 6px;color:#000;background:repeating-linear-gradient(180deg,#fff 0 1px,#000 1px 3px);border-bottom:3px solid #000;font:700 20px var(--ui)}
+.barra span{display:inline-block;padding:0 10px;background:#fff}
+main{padding:18px 20px}
+.titulo{margin:0 0 14px;padding:24px 16px;text-align:center;color:#fff;background:repeating-linear-gradient(180deg,transparent 0 7px,rgba(255,255,255,.13) 7px 9px),#0b3fd8;border:3px solid #bfe4ff;border-radius:6px}
+.titulo h1{margin:0;font:700 clamp(1.3rem,5.6vw,2.3rem)/1.15 var(--pixel);text-shadow:3px 3px 0 #06237a}
+.leitura{margin:0 0 22px;padding:8px 12px;color:var(--amar);background:#000;border:3px solid var(--azul)}
+.leitura div{display:flex;justify-content:space-between;gap:12px}.leitura div+div{border-top:2px dotted #3a4aa0}
+section{margin:0 0 26px}
+h2{margin:0 0 12px;padding:3px 12px;color:var(--creme);background:#000;border-left:10px solid var(--mag);font:700 13px var(--pixel)}
+.dica{margin:10px 0 0;color:var(--mudo);font-size:18px}
+button,.botao{display:inline-block;padding:2px 16px;color:#000;background:linear-gradient(var(--azul2),var(--azul));border:3px solid #000;border-radius:0;box-shadow:inset 2px 2px 0 #fff,inset -2px -2px 0 #1b4a90;font:21px var(--ui);cursor:pointer}
+button:hover,.botao:hover{background:linear-gradient(#c4ecff,var(--azul2))}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.primario{background:linear-gradient(#fff08a,var(--amar))}button.perigo{background:linear-gradient(#ffb0b0,#e05a5a)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,.botao:focus-within{outline:3px dotted var(--amar);outline-offset:2px}
+.linha-botoes{display:flex;flex-wrap:wrap;gap:8px}
+fieldset{margin:0;min-width:0;padding:14px;background:rgba(0,0,40,.35);border:3px solid var(--azul)}
+fieldset:disabled{opacity:.55}
+legend{padding:0 8px;color:#000;background:var(--ciano);font:700 11px var(--pixel)}
+label{display:grid;gap:4px;margin-bottom:12px}
+input,textarea{width:100%;min-width:0;padding:3px 8px;color:#000;background:var(--creme);border:3px solid #000;border-radius:0;box-shadow:inset 3px 3px 0 #a09870;font:22px var(--ui)}
+textarea{min-height:90px;resize:vertical}::placeholder{color:#8a8468}
+.rolagem{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:#070e40}
+th{padding:4px 8px;text-align:left;white-space:nowrap;color:#000;background:var(--creme);border:2px solid #000;font:700 10px var(--pixel)}
+td{padding:4px 8px;vertical-align:top;border:2px solid #1b2a90;overflow-wrap:anywhere}
+tr:nth-child(even) td{background:#0a1260}
+td.num{color:var(--amar);white-space:nowrap}
+td.acoes{white-space:nowrap}td.acoes button{padding:0 10px;font-size:18px;margin-right:4px}
+td.vazio{padding:20px;text-align:center;color:var(--mudo)}
+tr.novo td{animation:destaque 2.4s ease-out}@keyframes destaque{from{background:#8a8a10}to{background:transparent}}
+#busca{margin-bottom:10px}
+pre{margin:0;padding:10px 14px;overflow-x:auto;color:var(--verde);background:#000;border:3px solid var(--azul);font:22px/1.2 var(--ui)}
+dialog{width:min(480px,calc(100% - 24px));padding:0;color:var(--creme);background:var(--jan);border:3px solid #000;box-shadow:0 0 0 2px #fff,7px 7px 0 2px #000}
+dialog::backdrop{background:rgba(0,0,40,.75)}
+dialog form{padding:14px}dialog p{margin:0 0 12px}
+#toast{position:fixed;left:14px;bottom:14px;z-index:70;max-width:min(440px,calc(100% - 28px));padding:8px 12px;color:#000;background:var(--creme);border:3px solid #000;box-shadow:4px 4px 0 #000;font:22px var(--ui);opacity:0;pointer-events:none}
+#toast.on{opacity:1}#toast.erro{background:#ffb0b0}
+.rodape{padding:10px 14px;color:var(--mudo);border-top:3px solid #000;text-align:center;font-size:18px}
+@media(max-width:600px){main{padding:12px}}
+@media(prefers-reduced-motion:reduce){tr.novo td{animation:none}}
+</style>
+</head>
+<body>
+<div class="janela">
+  <div class="barra"><span>D.R.F. - Central de Atendimento</span></div>
+  <main>
+    <div class="titulo"><h1>Departamento de Reclamações Inúteis</h1></div>
+
+    <div class="leitura">
+      <div><span>Arquivo carregado:</span><span id="infoArquivo">nenhum</span></div>
+      <div><span>Reclamações:</span><span id="infoTotal">0</span></div>
+      <div><span>Alterações:</span><span id="infoAlterado">nada a salvar</span></div>
+    </div>
+
+    <section>
+      <h2>1. Arquivo de dados</h2>
+      <div class="linha-botoes">
+        <label class="botao" style="margin:0">Abrir reclamacoes.json
+          <input type="file" id="arquivo" accept=".json,application/json" hidden>
+        </label>
+        <button type="button" id="vazio">Começar com lista vazia</button>
+        <button type="button" id="baixar" class="primario" disabled>Baixar reclamacoes.json</button>
+      </div>
+      <p class="dica">O navegador não grava direto na pasta. Depois de mexer, baixe o JSON e substitua o arquivo antigo para o Python enxergar as mudanças.</p>
+    </section>
+
+    <section>
+      <h2>2. Criar</h2>
+      <form id="formNovo">
+        <fieldset id="campos" disabled>
+          <legend>Nova reclamação</legend>
+          <label>Seu nome<input name="nome" maxlength="60" autocomplete="name" required></label>
+          <label>Sua reclamação<textarea name="queixa" maxlength="400" required placeholder="Descreva seu problema. Ninguém vai ler."></textarea></label>
+          <button type="submit" class="primario">Registrar reclamação</button>
+        </fieldset>
+      </form>
+    </section>
+
+    <section>
+      <h2>3. Listar, atualizar e excluir</h2>
+      <input id="busca" type="search" placeholder="Buscar por nome ou texto..." aria-label="Buscar reclamações">
+      <div class="rolagem">
+        <table>
+          <thead><tr><th>Protocolo</th><th>Nome</th><th>Reclamação</th><th>Ações</th></tr></thead>
+          <tbody id="lista"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Conteúdo do JSON agora</h2>
+      <pre id="json">Abra um arquivo para ver o JSON.</pre>
+    </section>
+  </main>
+  <div class="rodape">Mesmo formato do reclamacoes_com_os.py: id, nome e queixa.</div>
+</div>
+
+<dialog id="dlgEditar">
+  <div class="barra"><span>Atualizar reclamação</span></div>
+  <form id="formEditar">
+    <label>Nova reclamação<textarea id="textoEditar" maxlength="400" required></textarea></label>
+    <div class="linha-botoes"><button class="primario" type="submit">Salvar alteração</button><button type="button" id="cancelarEditar">Cancelar</button></div>
+  </form>
+</dialog>
+
+<dialog id="dlgExcluir">
+  <div class="barra"><span>Confirmar exclusão</span></div>
+  <form method="dialog">
+    <p id="textoExcluir"></p>
+    <div class="linha-botoes"><button class="perigo" value="sim">Excluir mesmo</button><button value="nao" autofocus>Cancelar</button></div>
+  </form>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+// "dados" é a lista de reclamações, igual à lista que o Python lê com json.load.
+let dados = null;
+let alterado = false;
+let destaqueId = null;
+let editandoId = null;
+let excluindoId = null;
+let tempoAviso;
+
+const $ = id => document.getElementById(id);
+
+function aviso(mensagem, erro = false) {
+  const toast = $("toast");
+  toast.textContent = mensagem;
+  toast.className = erro ? "on erro" : "on";
+  clearTimeout(tempoAviso);
+  tempoAviso = setTimeout(() => { toast.className = ""; }, 3200);
+}
+
+// Cria uma célula de tabela; o texto entra como texto (nunca como HTML).
+function celula(texto, classe) {
+  const td = document.createElement("td");
+  td.textContent = texto;
+  if (classe) td.className = classe;
+  return td;
+}
+
+function botao(texto, aoClicar, classe) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.textContent = texto;
+  if (classe) b.className = classe;
+  b.addEventListener("click", aoClicar);
+  return b;
+}
+
+function desenhar() {
+  const carregado = dados !== null;
+  $("campos").disabled = !carregado;
+  $("baixar").disabled = !carregado;
+  $("infoTotal").textContent = carregado ? dados.length : 0;
+  $("infoAlterado").textContent = alterado ? "baixe o JSON para salvar" : "nada a salvar";
+  $("json").textContent = carregado ? JSON.stringify(dados, null, 4) : "Abra um arquivo para ver o JSON.";
+
+  const lista = $("lista");
+  lista.replaceChildren();
+  if (!carregado) {
+    lista.innerHTML = '<tr><td class="vazio" colspan="4">Abra o reclamacoes.json ou comece com uma lista vazia.</td></tr>';
+    return;
+  }
+
+  const termo = $("busca").value.trim().toLowerCase();
+  const visiveis = dados.filter(item =>
+    item.nome.toLowerCase().includes(termo) || item.queixa.toLowerCase().includes(termo));
+
+  if (visiveis.length === 0) {
+    const mensagem = dados.length === 0 ? "Nenhuma reclamação. Milagre!" : "Nada encontrado para essa busca.";
+    const tr = document.createElement("tr");
+    const td = celula(mensagem, "vazio");
+    td.colSpan = 4;
+    tr.append(td);
+    lista.append(tr);
+    return;
+  }
+
+  visiveis.forEach(item => {
+    const tr = document.createElement("tr");
+    if (item.id === destaqueId) tr.className = "novo";
+    const acoes = document.createElement("td");
+    acoes.className = "acoes";
+    acoes.append(
+      botao("Editar", () => abrirEdicao(item.id)),
+      botao("Excluir", () => abrirExclusao(item.id), "perigo")
+    );
+    tr.append(celula(String(item.id).padStart(4, "0"), "num"), celula(item.nome), celula(item.queixa), acoes);
+    lista.append(tr);
+  });
+}
+
+function marcarAlteracao(idDestaque = null) {
+  alterado = true;
+  destaqueId = idDestaque;
+  desenhar();
+  setTimeout(() => { destaqueId = null; }, 3000);
+}
+
+// ---------- 1. arquivo (equivalente ao carregar() e ao salvar() do Python) ----------
+function listaValida(lista) {
+  return Array.isArray(lista) && lista.every(item =>
+    item && Number.isInteger(item.id) &&
+    typeof item.nome === "string" && typeof item.queixa === "string");
+}
+
+$("arquivo").addEventListener("change", async evento => {
+  const arquivo = evento.target.files[0];
+  if (!arquivo) return;
+  try {
+    const lido = JSON.parse(await arquivo.text());   // igual ao json.load do Python
+    if (!listaValida(lido)) throw new Error("formato inesperado");
+    dados = lido;
+    alterado = false;
+    $("infoArquivo").textContent = arquivo.name;
+    desenhar();
+    aviso("Arquivo carregado.");
+  } catch (erro) {
+    aviso("Arquivo JSON corrompido ou fora do formato id, nome e queixa.", true);
+  }
+  evento.target.value = "";
+});
+
+$("vazio").addEventListener("click", () => {
+  if (alterado && !confirm("Há alterações não baixadas. Descartar?")) return;
+  dados = [];
+  alterado = false;
+  $("infoArquivo").textContent = "lista vazia (novo)";
+  desenhar();
+});
+
+$("baixar").addEventListener("click", () => {
+  const texto = JSON.stringify(dados, null, 4);   // igual ao json.dump(..., indent=4)
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([texto], { type: "application/json" }));
+  link.download = "reclamacoes.json";
+  link.click();
+  URL.revokeObjectURL(link.href);
+  alterado = false;
+  desenhar();
+  aviso("Baixado. Substitua o reclamacoes.json da pasta do Python.");
+});
+
+// ---------- 2. criar ----------
+$("formNovo").addEventListener("submit", evento => {
+  evento.preventDefault();
+  const form = evento.currentTarget;
+  const nome = form.nome.value.trim();
+  const queixa = form.queixa.value.trim();
+  if (!nome || !queixa) {
+    aviso("Até uma reclamação inútil precisa de texto.", true);
+    return;
+  }
+  const novoId = dados.reduce((maior, item) => Math.max(maior, item.id), 0) + 1;   // maior id + 1
+  dados.push({ id: novoId, nome, queixa });
+  form.reset();
+  marcarAlteracao(novoId);
+  aviso(`Protocolo ${novoId} registrado. Ninguém vai ler.`);
+});
+
+// ---------- 3. atualizar ----------
+function abrirEdicao(id) {
+  editandoId = id;
+  $("textoEditar").value = dados.find(item => item.id === id).queixa;
+  $("dlgEditar").showModal();
+}
+
+$("cancelarEditar").addEventListener("click", () => $("dlgEditar").close());
+
+$("formEditar").addEventListener("submit", evento => {
+  evento.preventDefault();
+  const texto = $("textoEditar").value.trim();
+  if (!texto) {
+    aviso("Até uma reclamação inútil precisa de texto.", true);
+    return;
+  }
+  dados.find(item => item.id === editandoId).queixa = texto;   // só a queixa muda
+  $("dlgEditar").close();
+  marcarAlteracao(editandoId);
+  aviso("Reclamação atualizada. Continua inútil.");
+});
+
+// ---------- 4. excluir ----------
+function abrirExclusao(id) {
+  excluindoId = id;
+  $("textoExcluir").textContent = `Excluir a reclamação ${id}?`;
+  $("dlgExcluir").showModal();
+}
+
+$("dlgExcluir").addEventListener("close", () => {
+  if ($("dlgExcluir").returnValue === "sim") {
+    dados = dados.filter(item => item.id !== excluindoId);
+    marcarAlteracao();
+    aviso("Reclamação arquivada no esquecimento.");
+  }
+  $("dlgExcluir").returnValue = "";
+});
+
+$("busca").addEventListener("input", desenhar);
+
+window.addEventListener("beforeunload", evento => {
+  if (alterado) evento.preventDefault();
+});
+
+desenhar();
+</script>
+</body>
+</html>
